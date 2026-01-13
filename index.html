@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O.G BULLETS | Elite Armory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@300;400;600;700&family=Inter:wght@300;400;700;900&display=swap');
+        
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #fcf6ba;
+            --danger: #FF0000;
+        }
+
+        * {
+            cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='14' stroke='%23D4AF37' stroke-width='1'/%3E%3Cpath d='M16 2V6M16 26V30M2 16H6M26 16H30' stroke='%23D4AF37' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='1' fill='red'/%3E%3C/svg%3E") 16 16, crosshair !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* Default to white */
+            color: #1a1a1a;
+            overflow-x: hidden;
+            letter-spacing: -0.01em;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #050505;
+            color: #e5e5e5;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Teko', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(212, 175, 55, 0.02) 50%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.1;
+            position: fixed;
+            bottom: 100%;
+            pointer-events: none;
+            animation: scanline 10s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100px; }
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 6s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hud-border {
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .hud-border::before, .hud-border::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: var(--gold);
+            border-style: solid;
+        }
+        .hud-border::before { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+        .hud-border::after { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+        .glitch-hover:hover {
+            animation: glitch 0.2s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #ffffff; /* White by default */
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f0f0f0; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+        
+        body.dark-mode ::-webkit-scrollbar-track { background: #000; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="light-mode">
+    <div class="scanline"></div>
+    <div id="loader">
+        <div class="relative w-24 h-24">
+            <svg viewBox="0 0 100 100" class="animate-spin duration-1000">
+                <circle cx="50" cy="50" r="45" stroke="#D4AF37" stroke-width="2" fill="none" stroke-dasharray="100 50" />
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <i class="fas fa-crosshairs text-[#D4AF37] text-2xl"></i>
+            </div>
+        </div>
+        <div class="mt-8 text-[#D4AF37] font-black tracking-[0.5em] text-[10px] uppercase animate-pulse">Armory Uplink: Syncing...</div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 800);
+        });
+    </script>
+</body>
+</html>
